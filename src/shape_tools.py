@@ -28,6 +28,10 @@ from typing import Any
 from shape_safety import validate_python_code, fallback_response
 from shape_db_handler import search_lessons
 
+# ── Tool constants (Olu, @bukolakuks) ──────────────────────────────────────
+# 5 s: enough for any classroom exercise; stops infinite loops quickly.
+# 2000 chars: prevents flooding the UI with large print() output.
+# Both values are intentionally conservative — tighten, don't loosen.
 EXEC_TIMEOUT_SECONDS = 5       # maximum wall-clock seconds for student code
 MAX_OUTPUT_CHARS     = 2_000   # truncate stdout beyond this
 

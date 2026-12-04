@@ -12,7 +12,11 @@ import ast
 import re
 from dataclasses import dataclass
 
-# ── Banned patterns (code execution safety) ───────────────────────────────────
+# ── Code execution safety (Olu, @bukolakuks) ──────────────────────────────────
+# Design decision: restricted allow-list for builtins (safe_globals below),
+# block-list for imports. Allow-list is more defensive — unknown names simply
+# don't exist rather than being checked against a list that could be incomplete.
+# ── Banned patterns (code execution safety) ─────────────────────────────────────
 _BANNED_IMPORTS = {
     "os", "sys", "subprocess", "shutil", "socket", "ctypes", "multiprocessing",
     "signal", "resource", "pty", "fcntl", "termios", "importlib",
