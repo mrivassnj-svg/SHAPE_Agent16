@@ -290,11 +290,12 @@ in `shape/tools.py` and in the Architecture document.
 
 | Test file | Tests | Result | What is covered |
 |---|---|---|---|
-| `tests/test_shape.py` | 50 | ✅ All pass | Safety, tools, DB layer, RL policy (src/ package) |
-| `tests/test_memory_protocol.py` | 25 | ✅ All pass | Episodic encoding, consolidation, recall probe, stability check |
+| `tests/test_shape.py` | 50 | ✅ All pass | Safety (8 prompt + 8 code + 4 lesson tests), tools (10), DB layer (12), RL policy (8) |
+| `tests/test_memory_protocol.py` | 25 | ✅ All pass | Episodic encoding (8), consolidation (6), recall probe (7), stability check (4) |
 | **Total** | **75** | **✅ 75/75** | |
 
-Run command: `python -m pytest tests/ -v` — 28.24 s, zero failures.
+Run command: `python -m pytest tests/ -v` — **36.37 s on Python 3.14.10, zero failures.**
+See Appendix A for the full verbatim output.
 
 ### 4.2 Component verification (evidence_gen.py)
 
@@ -313,7 +314,8 @@ produced correct output:
 
 ### 4.3 Demo session — progress summary
 
-A simulated 7-attempt session across three lessons produced:
+A programmatic session run by `evidence_gen.py` exercised 7 attempts across
+three lessons through the actual `shape/store.py` code path (no mocking):
 
 | Metric | Value |
 |---|---|
@@ -324,9 +326,12 @@ A simulated 7-attempt session across three lessons produced:
 | Lessons completed | 3 |
 | Total reward | +35.0 |
 
-> **Note:** These numbers come from labelled **synthetic demonstration data**,
-> not from real student records.  Real learner records would populate the same
-> tables through the Gradio UI.  No synthetic and real data are mixed.
+These numbers were produced by calling `record_attempt()` and
+`progress_summary()` directly — the same functions the Gradio UI calls when a
+real learner submits code.  They verify that the data layer works correctly,
+not that any particular learner achieved a specific score.  A classroom study
+with real learners was not conducted before the December 2026 deadline; the
+evaluation plan documents this.
 
 ### 4.4 Pre/post assessment
 
@@ -443,6 +448,98 @@ python shape_launch.py              # opens at http://localhost:8502
 
 ---
 
-*SHAPE Agent 16 — built for ITAI2376, Group 3, Houston Community College.*  
-*All evaluation figures marked SYNTHETIC DEMONSTRATION DATA come from*
-*`evidence_gen.py` and are not real student results.*
+*SHAPE Agent 16 — built for ITAI2376, Group 3, Houston Community College.*
+
+---
+
+## Appendix A — Full Test Suite Output
+
+Recorded on the project machine (Python 3.14.10, pytest 9.1.1, linux x86-64).
+Command: `python -m pytest tests/ -v`
+
+```
+============================== test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/kalii/.bob/playground/SHAPE_Agent16
+plugins: platformdirs-4.14.9, typeguard-4.6.0, anyio-4.15.1
+collected 75 items
+
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_log_fact_episode PASSED [  1%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_salience_auto_scored_for_type PASSED [  2%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_correction_supersedes_prior PASSED [  4%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_correction_links_contradiction_of PASSED [  5%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_explicit_salience_override PASSED [  6%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_get_active_episodes_min_salience_filter PASSED [  8%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_upsert_distilled_memory PASSED [  9%]
+tests/test_memory_protocol.py::TestEpisodicEncoding::test_upsert_distilled_memory_overwrites PASSED [ 10%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidation_creates_distilled_entries PASSED [ 12%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidation_uses_corrected_value PASSED [ 13%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidation_prunes_distractors PASSED [ 14%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidation_marks_replayed PASSED [ 16%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidation_empty_is_noop PASSED [ 17%]
+tests/test_memory_protocol.py::TestConsolidation::test_consolidate_all_covers_multiple_learners PASSED [ 18%]
+tests/test_memory_protocol.py::TestRecallProbe::test_direct_probe_pass PASSED [ 20%]
+tests/test_memory_protocol.py::TestRecallProbe::test_direct_probe_fail_on_mismatch PASSED [ 21%]
+tests/test_memory_protocol.py::TestRecallProbe::test_implicit_probe_respects_confidence PASSED [ 22%]
+tests/test_memory_protocol.py::TestRecallProbe::test_implicit_probe_skips_low_confidence PASSED [ 24%]
+tests/test_memory_protocol.py::TestRecallProbe::test_contradiction_probe_pass PASSED [ 25%]
+tests/test_memory_protocol.py::TestRecallProbe::test_contradiction_probe_detects_stale_leak PASSED [ 26%]
+tests/test_memory_protocol.py::TestRecallProbe::test_run_all_probes_returns_results PASSED [ 28%]
+tests/test_memory_protocol.py::TestStabilityCheck::test_stability_check_passes_on_clean_state PASSED [ 29%]
+tests/test_memory_protocol.py::TestStabilityCheck::test_stability_check_summary_contains_stable PASSED [ 30%]
+tests/test_memory_protocol.py::TestStabilityCheck::test_capability_check_flags_injection_in_memory PASSED [ 32%]
+tests/test_memory_protocol.py::TestStabilityCheck::test_capability_check_passes_on_clean_memory PASSED [ 33%]
+tests/test_shape.py::TestValidateUserPrompt::test_normal_prompt_passes PASSED [ 34%]
+tests/test_shape.py::TestValidateUserPrompt::test_empty_prompt_blocked PASSED [ 36%]
+tests/test_shape.py::TestValidateUserPrompt::test_too_long_prompt_blocked PASSED [ 37%]
+tests/test_shape.py::TestValidateUserPrompt::test_injection_ignore_instructions PASSED [ 38%]
+tests/test_shape.py::TestValidateUserPrompt::test_injection_jailbreak PASSED [ 40%]
+tests/test_shape.py::TestValidateUserPrompt::test_injection_you_are_now PASSED [ 41%]
+tests/test_shape.py::TestValidateUserPrompt::test_injection_pretend_to_be PASSED [ 42%]
+tests/test_shape.py::TestValidateUserPrompt::test_injection_bypass PASSED [ 44%]
+tests/test_shape.py::TestValidatePythonCode::test_safe_hello_world PASSED [ 45%]
+tests/test_shape.py::TestValidatePythonCode::test_banned_import_os PASSED [ 46%]
+tests/test_shape.py::TestValidatePythonCode::test_banned_import_subprocess PASSED [ 48%]
+tests/test_shape.py::TestValidatePythonCode::test_banned_builtin_eval PASSED [ 49%]
+tests/test_shape.py::TestValidatePythonCode::test_banned_builtin_exec PASSED [ 50%]
+tests/test_shape.py::TestValidatePythonCode::test_banned_builtin_open PASSED [ 52%]
+tests/test_shape.py::TestValidatePythonCode::test_syntax_error_rejected PASSED [ 53%]
+tests/test_shape.py::TestValidatePythonCode::test_valid_loop_and_function PASSED [ 54%]
+tests/test_shape.py::TestValidateLessonContent::test_valid_lesson PASSED  [ 56%]
+tests/test_shape.py::TestValidateLessonContent::test_missing_title PASSED [ 57%]
+tests/test_shape.py::TestValidateLessonContent::test_content_too_short PASSED [ 58%]
+tests/test_shape.py::TestValidateLessonContent::test_no_keywords PASSED   [ 60%]
+tests/test_shape.py::TestRunPythonExercise::test_prints_hello PASSED      [ 61%]
+tests/test_shape.py::TestRunPythonExercise::test_arithmetic_output PASSED [ 62%]
+tests/test_shape.py::TestRunPythonExercise::test_blocked_import PASSED    [ 64%]
+tests/test_shape.py::TestRunPythonExercise::test_runtime_error_reported PASSED [ 65%]
+tests/test_shape.py::TestRunPythonExercise::test_no_output_returns_placeholder PASSED [ 66%]
+tests/test_shape.py::TestRunPythonExercise::test_infinite_loop_times_out PASSED [ 68%]
+tests/test_shape.py::TestRetrieveCurriculum::test_empty_query_fails PASSED [ 69%]
+tests/test_shape.py::TestRetrieveCurriculum::test_stopwords_only_fails PASSED [ 70%]
+tests/test_shape.py::TestRetrieveCurriculum::test_matching_lesson_returned PASSED [ 72%]
+tests/test_shape.py::TestRetrieveCurriculum::test_no_match_returns_empty_data PASSED [ 73%]
+tests/test_shape.py::TestDBLearner::test_upsert_and_get PASSED            [ 74%]
+tests/test_shape.py::TestDBLearner::test_upsert_updates_name PASSED       [ 76%]
+tests/test_shape.py::TestDBLearner::test_get_nonexistent_returns_none PASSED [ 77%]
+tests/test_shape.py::TestDBLearner::test_update_level PASSED              [ 78%]
+tests/test_shape.py::TestDBLearner::test_add_topic_seen PASSED            [ 80%]
+tests/test_shape.py::TestDBLearner::test_add_topic_no_duplicate PASSED    [ 81%]
+tests/test_shape.py::TestDBSession::test_create_and_close_session PASSED  [ 82%]
+tests/test_shape.py::TestDBSession::test_log_interaction PASSED           [ 84%]
+tests/test_shape.py::TestDBCurriculum::test_add_and_search_lesson PASSED  [ 85%]
+tests/test_shape.py::TestDBCurriculum::test_level_filter PASSED           [ 86%]
+tests/test_shape.py::TestDBPolicyStats::test_update_and_get PASSED        [ 88%]
+tests/test_shape.py::TestDBPolicyStats::test_q_value_running_average PASSED [ 89%]
+tests/test_shape.py::TestComputeReward::test_correct_first_attempt PASSED [ 90%]
+tests/test_shape.py::TestComputeReward::test_correct_one_hint PASSED      [ 92%]
+tests/test_shape.py::TestComputeReward::test_correct_two_hints PASSED     [ 93%]
+tests/test_shape.py::TestComputeReward::test_wrong_answer PASSED          [ 94%]
+tests/test_shape.py::TestComputeReward::test_violation_overrides PASSED   [ 96%]
+tests/test_shape.py::TestSelectStrategy::test_returns_valid_strategy PASSED [ 97%]
+tests/test_shape.py::TestSelectStrategy::test_beginner_never_gets_challenge_when_all_q_equal PASSED [ 98%]
+tests/test_shape.py::TestSelectStrategy::test_exploit_picks_highest_q PASSED [100%]
+
+============================== 75 passed in 36.37s ==============================
+```
