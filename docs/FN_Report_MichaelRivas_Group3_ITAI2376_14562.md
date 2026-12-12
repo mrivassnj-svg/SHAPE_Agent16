@@ -1,3 +1,10 @@
+---
+title: "SHAPE --- Interactive Learning Companion"
+subtitle: "Final Project Report · Agent 16 · Option 4 · ITAI2376-14562"
+author: "Michael Rivas · Cherluk Sumdin · Olubukola Kukoyi · Taki Eddine Boubekri"
+date: "December 2026 · Houston Community College"
+---
+
 **Group Members**
 
 | Full Name | GitHub | Role | Design · Coding · Reflection |

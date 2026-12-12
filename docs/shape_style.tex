@@ -1,0 +1,17 @@
+%% SHAPE styling — loaded via --include-in-header
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\definecolor{shapenavy}{HTML}{0f172a}
+\definecolor{shapeblue}{HTML}{3b82f6}
+\definecolor{shapegrey}{HTML}{f7f8fa}
+\titleformat{\section}{\color{shapenavy}\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\color{shapenavy}\large\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\color{shapenavy}\normalsize\bfseries}{}{0em}{}
+\rowcolors{2}{shapegrey}{white}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}SHAPE --- ITAI2376 \textperiodcentered\ Group 3}
+\fancyhead[R]{\small\color{gray}Houston Community College}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
