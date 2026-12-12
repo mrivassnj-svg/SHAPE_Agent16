@@ -91,7 +91,7 @@ Orchestrator — shape/agents.py
 | Lesson catalogue — 6 lessons, Python fundamentals | `shape/store.py` | Cherluk |
 | SQLite data layer + episodic memory | `shape/store.py` | Michael Rivas |
 | Gradio UI — 6 tabs | `shape/ui.py` | Cherluk (UI design), Michael Rivas (wiring) |
-| Test suite — 75 unit tests | `tests/` | Olu + Taki |
+| Test suite — 113 unit tests | `tests/` | Olu + Taki |
 
 ### 2.3 Agent architecture (required components)
 
@@ -356,7 +356,7 @@ distinguishes the post-test result from a retention result.
 | LLM cost and API key barrier for all team members | Switched default to Groq (free, no credit card); local fallback works without any key | All members can run and demo the system |
 | Episodic memory across sessions in Colab (session resets) | SQLite `shape.db` persists to Colab's `/content/` directory; `init_db()` is safe to re-run | Memory survives kernel restarts within the same session |
 | Keeping reward increase separate from learning evidence | Reward and Q-values are shown in Tab D as policy signals, not as learning outcomes; learning is measured by pre/post assessment | Evaluation plan accurately separates the two |
-| Test isolation — tests must not pollute `shape.db` | All tests use `tmp_path` fixtures and `monkeypatch` to redirect `DB_PATH` to a fresh temp file | 75 tests pass with zero DB conflicts |
+| Test isolation — tests must not pollute `shape.db` | All tests use `tmp_path` fixtures and `monkeypatch` to redirect `DB_PATH` to a fresh temp file | 113 tests pass with zero DB conflicts |
 
 ---
 
@@ -434,7 +434,7 @@ doing better than the reward function's −3 for a failed attempt suggests.
 git clone https://github.com/mrivassnj-svg/SHAPE_Agent16.git
 cd SHAPE_Agent16
 pip install -r requirements.txt
-python -m pytest tests/ -v          # 75 tests — all should pass
+python -m pytest tests/ -v          # 113 tests — all should pass
 python shape_launch.py              # opens at http://localhost:8502
 ```
 
