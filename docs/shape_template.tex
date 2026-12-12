@@ -1,0 +1,169 @@
+% SHAPE — LaTeX template for ITAI2376 deliverables
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,$if(papersize)$$papersize$$else$letterpaper$endif$,oneside]{article}
+
+% ── Page geometry ────────────────────────────────────────────────────────────
+\usepackage[top=1in,bottom=1in,left=1.1in,right=1.1in]{geometry}
+
+% ── Fonts ────────────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{microtype}
+
+% ── Colour palette ───────────────────────────────────────────────────────────
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{shapenavy}{HTML}{0f172a}
+\definecolor{shapeblue}{HTML}{3b82f6}
+\definecolor{shapeaccent}{HTML}{60a5fa}
+\definecolor{shapemuted}{HTML}{57606a}
+\definecolor{shapeborder}{HTML}{e5e7eb}
+\definecolor{shapesurface}{HTML}{f7f8fa}
+
+% ── Section styling ──────────────────────────────────────────────────────────
+\usepackage{titlesec}
+
+% ── Header / footer ──────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{shapemuted}\sffamily SHAPE — ITAI2376 · Group 3}
+\fancyhead[R]{\small\color{shapemuted}\sffamily Houston Community College}
+\fancyfoot[C]{\small\color{shapemuted}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\color{shapeborder}\let\origheadrule\headrule
+  \renewcommand{\headrule}{{\color{shapeborder}\hrule width\headwidth height\headrulewidth}}}
+
+% ── TOC ──────────────────────────────────────────────────────────────────────
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}
+\renewcommand{\cftsecpagefont}{\sffamily}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\setlength{\cftbeforesecskip}{4pt}
+% Hide the leading "0." counter from unnumbered sections
+\renewcommand{\cftsecpresnum}{}
+\renewcommand{\cftsecaftersnum}{}
+\setlength{\cftsecnumwidth}{0pt}
+\renewcommand{\cftsubsecpresnum}{}
+\renewcommand{\cftsubsecaftersnum}{}
+\setlength{\cftsubsecnumwidth}{0pt}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{calc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+% pandoc 3.x table width macro
+\newcommand{\real}[1]{#1}
+% Fix pandoc 3.x LTcaptype=none issue with longtable
+\makeatletter
+\@ifundefined{c@none}{\newcounter{none}}{}
+\makeatother
+\rowcolors{2}{shapesurface}{white}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ── Code blocks ──────────────────────────────────────────────────────────────
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{framed}
+% Define or redefine Shaded for pandoc code blocks
+\makeatletter
+\@ifundefined{Shaded}{%
+  \newenvironment{Shaded}{%
+    \def\FrameCommand{\fboxsep=6pt\colorbox{shapesurface}}%
+    \MakeFramed{\advance\hsize-\width\FrameRestore}%
+  }{\endMakeFramed}%
+}{%
+  \renewenvironment{Shaded}{%
+    \def\FrameCommand{\fboxsep=6pt\colorbox{shapesurface}}%
+    \MakeFramed{\advance\hsize-\width\FrameRestore}%
+  }{\endMakeFramed}%
+}
+\makeatother
+
+% ── Hyperlinks ───────────────────────────────────────────────────────────────
+\usepackage[colorlinks=true,
+  linkcolor=shapeblue,
+  urlcolor=shapeblue,
+  citecolor=shapeblue]{hyperref}
+
+% ── Misc ─────────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1pt,topsep=3pt}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ── Blockquote callout ───────────────────────────────────────────────────────
+\renewenvironment{quote}{%
+  \begin{trivlist}\item\relax
+  \begin{minipage}[t]{0.96\linewidth}
+  \setlength{\leftskip}{12pt}%
+  \color{shapemuted}\small\itshape
+  \noindent{\color{shapeblue}\rule{3pt}{0.9em}}\hspace{6pt}%
+  \ignorespaces
+}{%
+  \end{minipage}\end{trivlist}\vspace{4pt}%
+}
+
+% ── Cover page command ───────────────────────────────────────────────────────
+\newcommand{\shapecoverpage}[4]{%
+  \thispagestyle{empty}
+  \noindent\colorbox{shapenavy}{%
+    \begin{minipage}{\linewidth}
+      \vspace{18pt}
+      \begin{center}
+        {\color{shapeaccent}\fontsize{28}{32}\selectfont\sffamily\bfseries
+        \(\lozenge\) SHAPE}\\[6pt]
+        {\color{white}\fontsize{12}{16}\selectfont\sffamily
+        Student-centered Handheld Architecture for Programming Education}\\[4pt]
+        {\color{shapeaccent}\fontsize{9}{13}\selectfont\sffamily
+        ITAI2376 --- Artificial Intelligence \textperiodcentered{} Section 14562 \textperiodcentered{} Houston Community College}\\[14pt]
+      \end{center}
+    \end{minipage}%
+  }
+  \vspace{14pt}
+  \noindent{\color{shapeblue}\rule{\linewidth}{1.5pt}}\\[4pt]
+  \noindent{\sffamily\large\bfseries\color{shapenavy} #1}
+  \hfill
+  {\sffamily\small\color{shapemuted} #4}\\[2pt]
+  \noindent{\color{shapeborder}\rule{\linewidth}{0.5pt}}
+  \vspace{8pt}
+  \begin{center}
+    {\sffamily\LARGE\bfseries\color{shapenavy} #2}\\[6pt]
+    {\sffamily\large\color{shapemuted} #3}
+  \end{center}
+  \vspace{14pt}
+  \noindent\colorbox{shapesurface}{%
+    \begin{minipage}{\linewidth}
+      \vspace{6pt}
+      \centering
+      \sffamily\small\color{shapemuted}
+      \textbf{\color{shapenavy}Group 3} \quad\textperiodcentered\quad
+      Michael Rivas \quad\textperiodcentered\quad Cherluk Sumdin \quad\textperiodcentered\quad
+      Olubukola Kukoyi \quad\textperiodcentered\quad Taki Eddine Boubekri
+      \vspace{6pt}
+    \end{minipage}%
+  }
+  \vspace{10pt}
+  \noindent{\color{shapeblue}\rule{\linewidth}{0.8pt}}
+  \newpage
+  \pagestyle{fancy}
+}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+$if(toc)$
+\tableofcontents
+\newpage
+$endif$
+
+$body$
+
+\end{document}

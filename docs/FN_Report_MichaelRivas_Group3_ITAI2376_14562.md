@@ -1,24 +1,11 @@
-# SHAPE — Student-centered Handheld Architecture for Programming Education
-## Final Project Report — Agent 16 · Interactive Learning Companion
+**Group Members**
 
----
-
-**Course:** ITAI2376 — Artificial Intelligence  
-**Section:** 14562  
-**Institution:** Houston Community College  
-**Project Option:** Option 4 — Interactive Learning Companion  
-**Submission date:** December 2026
-
----
-
-### Group Members
-
-| Full Name | GitHub | Role | Design | Coding | Reflection |
-|---|---|---|---|---|---|
-| **Michael Rivas** | mrivassnj-svg | Integration and Project Coordination | System architecture, 8-step orchestrator design, DB schema, repo structure | `shape/agents.py`, `shape/store.py`, entry point, notebook integration | Architecture decisions and integration challenges |
-| **Cherluk Sumdin** | yu-cyber01 | Learning Design and Instructional Experience | Lesson structure and sequencing, six-lesson Python curriculum, hint progression | Lesson content in `shape/store.py` (LESSONS), `shape/ui.py` Learning Lab tab | Curriculum design insights, UX learnings |
-| **Olubukola Kukoyi** | bukolakuks | Agent Behavior and Interaction Engineering | Four agent roles, orchestrator routing logic, tool design, safety layer | `shape/tools.py`, `shape/agents.py` route_intent and agent_reply | Tool reliability and boundary enforcement |
-| **Taki Eddine Boubekri** | Anis93u | Evaluation, Testing, and Learning Analytics | Evaluation plan, RL policy design, pre/post assessment | `shape/policy.py`, assessment logic in `shape/store.py`, test suite | Metric design, testing outcomes, policy improvements |
+| Full Name | GitHub | Role | Design · Coding · Reflection |
+|---|---|---|---|
+| **Michael Rivas** | `mrivassnj-svg` | Integration & Project Coordination | Architecture, 8-step orchestrator, DB schema · `shape/agents.py`, `shape/store.py` · Integration challenges |
+| **Cherluk Sumdin** | `yu-cyber01` | Learning Design & Instructional UX | Lesson structure, 6-lesson Python curriculum · `shape/store.py` LESSONS, `shape/ui.py` Learning Lab · Curriculum insights |
+| **Olubukola Kukoyi** | `bukolakuks` | Agent Behavior & Interaction Engineering | 4 agent roles, routing logic, tool design, safety · `shape/tools.py`, `shape/agents.py` · Tool reliability |
+| **Taki Eddine Boubekri** | `Anis93u` | Evaluation, Testing & Learning Analytics | RL policy design, pre/post assessment · `shape/policy.py`, assessment in `shape/store.py`, test suite · Metric design |
 
 ---
 

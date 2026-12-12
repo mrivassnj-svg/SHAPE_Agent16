@@ -1,24 +1,11 @@
-# FN_Proposal_MichaelRivas_Group3_ITAI2376_14562
+**Group Members**
 
----
-
-# SHAPE — Student-centered Handheld Architecture for Programming Education
-## Project Proposal
-
-**Course:** ITAI2376 — Artificial Intelligence · Section 14562
-**Institution:** Houston Community College
-**Submission Date:** November 13, 2026 · **Final Due:** December 7, 2026
-
----
-
-## Title Page — Group 3 Members
-
-| Name | GitHub | Design Contribution | Coding Role | Reflection |
-|---|---|---|---|---|
-| **Michael Rivas** | [@mrivassnj-svg](https://github.com/mrivassnj-svg) | Architecture, Integration | Orchestrator, DB layer | Integration challenges |
-| **Cherluk** | [@yu-cyber01](https://github.com/yu-cyber01) | Learning Design, UX | Gradio UI, Lesson Builder | Curriculum insights |
-| **Olu** | [@bukolakuks](https://github.com/bukolakuks) | Agent Behavior, Tools | Tool integration, Safety | Tool reliability |
-| **Taki** | [@Anis93u](https://github.com/Anis93u) | Evaluation, Analytics | RL policy, Assessment | Metric design |
+| Full Name | GitHub | Role | Design · Coding · Reflection |
+|---|---|---|---|
+| **Michael Rivas** | [`mrivassnj-svg`](https://github.com/mrivassnj-svg) | Integration & Project Coordination | Architecture, Integration · Orchestrator, DB layer · Integration challenges |
+| **Cherluk Sumdin** | [`yu-cyber01`](https://github.com/yu-cyber01) | Learning Design & Instructional UX | Learning Design, UX · Gradio UI, Lesson Builder · Curriculum insights |
+| **Olubukola Kukoyi** | [`bukolakuks`](https://github.com/bukolakuks) | Agent Behavior & Interaction Engineering | Agent Behavior, Tools · Tool integration, Safety · Tool reliability |
+| **Taki Eddine Boubekri** | [`Anis93u`](https://github.com/Anis93u) | Evaluation, Testing & Learning Analytics | Evaluation, Analytics · RL policy, Assessment · Metric design |
 
 ---
 
