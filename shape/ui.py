@@ -21,6 +21,7 @@ import pandas as pd
 
 from .agents import (agent_reply, generate_report_draft, handle_device_message,
                      llm_mode, orchestrate, team_evidence_summary)
+from .agents_v2 import orchestrate_v2
 from .policy import (STRATEGIES, new_q_table, q_table_rows, reward_for,
                      select_strategy, update_q)
 from .store import (ASSESSMENT, CATEGORIES, CONTRIBUTION_FIELDS, COURSES,
@@ -965,6 +966,70 @@ def build_demo():
                         return str(handle_device_message(data))
 
                     hw_btn.click(on_hw, inputs=[hw_msg], outputs=[hw_out])
+
+                # ── ⚡ SHAPE vs SHAPE+ Compare ────────────────────────────────
+                with gr.Tab("⚡ SHAPE vs SHAPE+"):
+                    gr.Markdown(
+                        "### Side-by-side engine comparison\n\n"
+                        "Send the **same message** through both engines at once.\n\n"
+                        "- **SHAPE Core** — base engine: keyword router, 400-token cap, "
+                        "one-sentence role prompts.\n"
+                        "- **SHAPE+** — upgraded engine: LLM router, per-role token budgets "
+                        "(up to 1000 tokens), deep behaviorally-specified role prompts, "
+                        "relevance-ranked memory context, explicit planning step.\n\n"
+                        "_Both run against the same lesson and learner state. "
+                        "Differences appear most clearly on natural language questions "
+                        "and when an LLM key is active._")
+                    with gr.Row():
+                        cmp_learner = gr.Textbox(label="Learner ID", value="learner-01", scale=1)
+                        cmp_lesson  = gr.Dropdown(choices=_lesson_choices(), value="L1",
+                                                  label="Lesson context", scale=1)
+                    cmp_msg  = gr.Textbox(
+                        label="Message — send it through both engines",
+                        placeholder="e.g. 'I got a TypeError in my code' "
+                                    "or 'explain what a function returns' "
+                                    "or 'what should I do next?'",
+                        lines=3)
+                    cmp_code = gr.Code(
+                        label="Optional code (leave blank for a plain question)",
+                        language="python", lines=4)
+                    cmp_btn  = gr.Button("⚡ Run both engines", variant="primary")
+
+                    with gr.Row():
+                        with gr.Column():
+                            gr.Markdown("#### 🔵 SHAPE Core (base engine)")
+                            cmp_base_agent    = gr.Textbox(label="Agent role")
+                            cmp_base_mode     = gr.Textbox(label="Mode")
+                            cmp_base_response = gr.Textbox(label="Response", lines=10)
+                            cmp_base_log      = gr.Textbox(label="Reasoning log", lines=8)
+                        with gr.Column():
+                            gr.Markdown("#### 🟣 SHAPE+ (upgraded engine)")
+                            cmp_plus_agent    = gr.Textbox(label="Agent role")
+                            cmp_plus_mode     = gr.Textbox(label="Mode")
+                            cmp_plus_response = gr.Textbox(label="Response", lines=10)
+                            cmp_plus_log      = gr.Textbox(label="Reasoning log", lines=8)
+
+                    def on_compare(learner, lid, message, code):
+                        code_arg = code if code and code.strip() else None
+                        base = orchestrate(learner, message, lesson_id=lid,
+                                           code=code_arg, q_table=q_table, db_path=DB)
+                        plus = orchestrate_v2(learner, message, lesson_id=lid,
+                                              code=code_arg, q_table=dict(q_table),
+                                              db_path=DB)
+                        return (
+                            base["agent"], base["mode"], base["response"],
+                            "\n".join(base["log"]),
+                            plus["agent"], plus["mode"], plus["response"],
+                            "\n".join(plus["log"]),
+                        )
+
+                    cmp_btn.click(
+                        on_compare,
+                        inputs=[cmp_learner, cmp_lesson, cmp_msg, cmp_code],
+                        outputs=[cmp_base_agent, cmp_base_mode, cmp_base_response,
+                                 cmp_base_log,
+                                 cmp_plus_agent, cmp_plus_mode, cmp_plus_response,
+                                 cmp_plus_log])
 
         # ── Pre-fill the probe + bootcamp concept list on load ────────────────
         def _initial_load():
